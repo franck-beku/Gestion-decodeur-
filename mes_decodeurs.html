@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Mes décodeurs{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Zone des notifications dynamiques -->
+    <div id="notifications-container"></div>
+
+    <!-- ️ Titre principal -->
+    <h2>📡 Mes décodeurs assignés</h2>
+
+    <!--  Messages flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!--  Tableau affiché uniquement si le client a ≥ 2 décodeurs -->
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Adresse IP</th>
+                <th>📄 Consulter</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ip in decodeurs %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ ip }}</td>
+                <td>
+                    <a href="{{ url_for('main.actions_decodeur', ip=ip) }}" class="btn btn-secondary">
+                        📄 Consulter
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<!--  Inclusion du script JS qui gère les notifications -->
+<script src="{{ url_for('static', filename='scripts.js') }}"></script>
+{% endblock %}

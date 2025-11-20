@@ -1,0 +1,693 @@
+/*  Reset de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Couleurs principales */
+:root {
+    --primary: #004a99;
+    --secondary: #f5f5f5;
+    --danger: #cc0000;
+    --success: #0a9644;
+    --font: 'Segoe UI', sans-serif;
+}
+
+/*  Corps de la page */
+body {
+    font-family: var(--font);
+    background-color: var(--secondary);
+    color: #333;
+    line-height: 1.6;
+    padding-bottom: 80px;
+}
+
+/*  Barre de navigation */
+.navbar {
+    background-color: var(--primary);
+    padding: 1rem 2rem;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links li a:hover {
+    text-decoration: underline;
+}
+
+/*  Titres */
+h1, h2, h3 {
+    margin-bottom: 1rem;
+}
+
+/*  Conteneurs */
+.container,
+.form-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/*  Tableaux */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.table th,
+.table td {
+    padding: 0.8rem;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+.table th {
+    background-color: var(--primary);
+    color: white;
+}
+
+/*  Boutons */
+.btn,
+.btn-primary,
+.btn-delete,
+.btn-logout {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin: 0.3rem;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-delete {
+    background-color: var(--danger);
+    color: white;
+}
+
+.btn-logout {
+    background-color: #444;
+    color: white;
+}
+
+/*  Champs de formulaire */
+input, select {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #aaa;
+    border-radius: 0.5rem;
+}
+
+/*  Messages flash */
+.alert {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+}
+
+.alert.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/*  Footer */
+.footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--primary);
+    color: white;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/*  Auth / Login */
+.login-container,
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.auth-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.auth-form input {
+    width: 100%;
+}
+
+/*  Page d’accueil */
+.home-hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #003366, #005fa3);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+.home-box {
+    max-width: 600px;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 2rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+}
+
+.home-title {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.home-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.home-btn {
+    padding: 0.9rem 2rem;
+    background: white;
+    color: #003366;
+    border: none;
+    border-radius: 0.6rem;
+    font-weight: bold;
+    transition: 0.3s ease-in-out;
+}
+
+.home-btn:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.05);
+}
+
+##-------------------------------------------------------------------------------
+/* ==============================
+   STYLES GÉNÉRAUX
+   ============================== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2, h3 {
+    margin-top: 0;
+}
+
+/* ==============================
+   CARTES (Card style)
+   ============================== */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.card-title {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.card-footer {
+    margin-top: 20px;
+    text-align: right;
+}
+
+/* ==============================
+   BOUTONS ET FORMULAIRES
+   ============================== */
+.btn {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #a71d2a;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+.btn-mini {
+    background: transparent;
+    color: #dc3545;
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.form-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.form-inline {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-inline input[type="text"] {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* ==============================
+   LISTES ET LIENS
+   ============================== */
+.chaine-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.chaine-list li {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.link {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.muted {
+    color: #999;
+    font-size: 0.95rem;
+}
+
+/* ==============================
+   INFOS SPÉCIFIQUES AU DÉCODEUR
+   ============================== */
+.etat-info {
+    background-color: #f1f1f1;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+code {
+    background-color: #eef0f3;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.95rem;
+}
+
+#compteur-reset {
+    font-weight: bold;
+    color: orange;
+    margin-top: 5px;
+}
+
+/* === Mot de passe avec œil pour la page connexion (champ sécurisé toggle) === */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input[type="password"],
+.password-wrapper input[type="text"] {
+    width: 100%;
+    padding-right: 40px; /* pour laisser la place à l’icône 👁️ */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: #222;
+}
+
+/* Champ invalide (mot de passe non confirmé) */
+input.invalid {
+    border: 2px solid red;
+    background-color: #ffe6e6;
+}
+
+/* Message d'erreur visible */
+.error-message {
+    color: red;
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+
+/* ----------------------------------------dashboard---------------------------------- */
+/*  Encapsule tout le contenu du dashboard */
+.dashboard-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/*  Titre + rôle */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.role-badge {
+    background-color: #007bff;
+    color: white;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/*  Cartes de fonctionnalités */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.dashboard-cards.client-centered {
+    justify-content: center;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+    width: 280px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Icônes sur les cartes */
+.dashboard-card .icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/*  Boutons */
+.btn-primary {
+    background-color: #004a99;
+    color: white;
+    padding: 0.7rem 1.3rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.btn-primary:hover {
+    background-color: #003f80;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    padding: 0.7rem 1.3rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/*  Bouton déconnexion */
+.logout-container {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn-logout {
+    background-color: #333;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.6rem;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-logout:hover {
+    background-color: #222;
+}
+
+/*  Barre de recherche pour filtrer la liste des clients */
+.search-bar {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+/* Grille de chaînes */
+.chaine-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+/*  Carte d’une chaîne */
+.chaine-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f0f4fa;
+    padding: 10px 15px;
+    border-radius: 8px;
+    min-width: 220px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.chaine-card:hover {
+    background-color: #e0ebf7;
+    transform: scale(1.02);
+}
+
+.chaine-nom {
+    font-weight: bold;
+    color: #333;
+    font-size: 1rem;
+}
+
+/* Bouton suppression chaîne */
+.btn-suppr {
+    background: transparent;
+    color: #cc0000;
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-suppr:hover {
+    color: #ff0000;
+}
+
+/*  Formulaire ajout chaîne */
+.add-chaine-form {
+    margin-top: 1rem;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ----------liste decodeurs */
+/*  Réduction de la taille globale du tableau */
+.table-container table {
+    font-size: 14px;
+    line-height: 1.3;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+    padding: 6px 8px;
+    text-align: left;
+}
+
+/*  Limite la hauteur du tableau si besoin (12 lignes = 80vh parfait) */
+.table-container {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/*  Boutons plus compacts */
+.table-container .btn {
+    font-size: 13px;
+    padding: 4px 8px;
+    margin: 2px;
+    border-radius: 6px;
+}
+
+/*  Badges client */
+.badge-assigne {
+    font-size: 12px;
+    padding: 3px 6px;
+    background-color: #d0f0d8;
+    color: #1b5e20;
+    border-radius: 10px;
+}
+
+.badge-nonassigne {
+    font-size: 12px;
+    padding: 3px 6px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 10px;
+}
+
+/*  Statuts */
+.statut-connecte {
+    font-size: 13px;
+    color: green;
+    font-weight: bold;
+}
+
+.statut-disponible {
+    font-size: 13px;
+    color: red;
+    font-weight: bold;
+}
+
+.alert.info {
+    background-color: transparent;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    box-shadow: none;
+}
+
+/*.alert.dynamic {
+    background-color: #007bff;
+    color: white;
+}*\
+
+.alert.dynamic {
+    background-color: #007bff; /* bleu vif */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+

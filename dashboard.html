@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+
+    <!-- ✅ Bloc de messages flash (pour messages comme "2 décodeurs requis") -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- 👋 Message de bienvenue -->
+    <div class="dashboard-header">
+        <h2>👋 Bienvenue, {{ session.get('nom') }}</h2>
+        <p>
+            Vous êtes connecté en tant que
+            <span class="role-badge">
+                {{ session.get('role') }}
+            </span>.
+        </p>
+    </div>
+
+    <!-- 👑 Section ADMIN -->
+    {% if session.get('role') == 'admin' %}
+    <div class="dashboard-cards">
+        <!-- 🧑‍💼 Gérer les clients -->
+        <div class="dashboard-card">
+            <div class="icon">👥</div>
+            <h3>Gérer les clients</h3>
+            <p>Consultez, créez ou supprimez des clients existants.</p>
+            <a href="{{ url_for('main.clients') }}" class="btn-primary">Accéder</a>
+        </div>
+
+        <!-- ➕ Créer un client -->
+        <div class="dashboard-card">
+            <div class="icon">➕</div>
+            <h3>Créer un client</h3>
+            <p>Ajoutez un nouveau client à la plateforme.</p>
+            <a href="{{ url_for('main.creer_client') }}" class="btn-secondary">Créer</a>
+        </div>
+
+        <!-- 📺 Voir tous les décodeurs -->
+        <div class="dashboard-card">
+            <div class="icon">📺</div>
+            <h3>Tous les décodeurs</h3>
+            <p>Consultez, assignez ou retirez les décodeurs disponibles.</p>
+            <a href="{{ url_for('main.tous_decodeurs') }}" class="btn-primary">Accéder</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- 👤 Section CLIENT -->
+    {% if session.get('role') == 'client' %}
+    <div class="dashboard-cards client-centered">
+        <!-- 📡 Mes décodeurs -->
+        <div class="dashboard-card">
+            <div class="icon">📡</div>
+            <h3>Mes décodeurs</h3>
+            <p>Consultez la liste des décodeurs qui vous sont assignés.</p>
+            <a href="{{ url_for('main.mes_decodeurs') }}" class="btn-primary">Accéder</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- 🔓 Bouton de déconnexion -->
+    <div class="logout-container">
+        <a href="{{ url_for('main.logout') }}" class="btn-logout">Déconnexion</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Tous les décodeurs{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!--  Titre principal -->
+    <h2> Liste complète des décodeurs</h2>
+
+    <!--  Barre de recherche -->
+    <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Rechercher un client ou une adresse IP...">
+
+    <!--  Messages flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!--  Conteneur pour rendre le tableau responsive et ajustable -->
+    <div class="table-container">
+        <table class="table" id="decodeursTable">
+            <thead>
+                <tr>
+                    <th>Adresse IP</th>
+                    <th>Client assigné</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for decodeur in decodeurs %}
+                <tr>
+                    <!--  IP du décodeur -->
+                    <td>{{ decodeur.adresse_ip }}</td>
+
+                    <!--  Client assigné (ou non) -->
+                    <td>
+                        {% if decodeur.nom_client %}
+                            <span class="badge-assigne">{{ decodeur.nom_client }} (ID {{ decodeur.client_id }})</span>
+                        {% else %}
+                            <span class="badge-nonassigne">Aucun client assigné</span>
+                        {% endif %}
+                    </td>
+
+                    <!--  Statut de connexion -->
+                    <td>
+                        {% if decodeur.nom_client %}
+                            <span class="statut-connecte">🟢 Connecté</span>
+                        {% else %}
+                            <span class="statut-disponible">🔴 Disponible</span>
+                        {% endif %}
+                    </td>
+
+                    <!--  Actions disponibles -->
+                    <td class="actions-col">
+                        <!-- Lien vers page d'état du décodeur -->
+                        <a href="{{ url_for('main.etat_decodeur', ip=decodeur.adresse_ip) }}" class="btn btn-info">🔍 État</a>
+
+                        <!-- Bouton retirer le client si assigné -->
+                        {% if decodeur.client_id and decodeur.client_id in clients %}
+                        <form method="post" action="{{ url_for('main.retirer_decodeur', ip=decodeur.adresse_ip) }}" style="display:inline;">
+                            <input type="hidden" name="id_client" value="{{ decodeur.client_id }}">
+                            <button type="submit" class="btn btn-danger">❌ Retirer</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Lien retour -->
+    <a href="{{ url_for('main.dashboard_admin') }}" class="btn">⬅ Retour au tableau de bord</a>
+</div>
+
+<!--  Script JS pour la recherche dynamique -->
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const rows = document.querySelectorAll("#decodeursTable tbody tr");
+
+    searchInput.addEventListener("input", function () {
+        const query = this.value.toLowerCase();
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(query) ? "" : "none";
+        });
+    });
+</script>
+{% endblock %}

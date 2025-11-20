@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+
+        <!--  Titre principal -->
+        <h2 class="auth-title">Connexion sécurisée</h2>
+
+        <!--  Messages flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <!--  Formulaire de connexion -->
+        <form method="post" class="auth-form">
+
+            <!--  Champ email -->
+            <div class="form-group">
+                <label for="email">Adresse courriel</label>
+                <input type="email" name="email" id="email" placeholder="exemple@uqtr.com" required>
+            </div>
+
+            <!--  Champ mot de passe avec œil toggle -->
+            <div class="form-group">
+                <label for="mot_de_passe">Mot de passe</label>
+                <div class="password-wrapper">
+                    <input type="password" name="mot_de_passe" id="mot_de_passe" placeholder="********" required>
+                    <!-- 👁️ Icône pour afficher/masquer le mot de passe -->
+                    <span class="toggle-password" onclick="togglePassword('mot_de_passe', this)">👁️</span>
+                </div>
+            </div>
+
+            <!-- Bouton de connexion -->
+            <button type="submit" class="btn btn-primary">🔐 Se connecter</button>
+        </form>
+
+        <!-- ℹ Info -->
+        <p class="auth-footer">
+            Vous n'avez pas de compte ? Demandez à un administrateur de vous en créer un.
+        </p>
+    </div>
+</div>
+
+
+{% endblock %}

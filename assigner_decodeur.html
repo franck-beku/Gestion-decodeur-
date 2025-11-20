@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Assigner un décodeur{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <!--  Titre de la page -->
+    <h2> Assigner un décodeur au client #{{ client_id }}</h2>
+
+    <!--  Affichage des messages flash (succès/erreur) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!--  Formulaire d’assignation de décodeur -->
+    <form method="post">
+        <!-- 🔒 client_id est passé dans l’URL donc pas obligatoire ici -->
+        <input type="hidden" name="client_id" value="{{ client_id }}">
+
+        <label for="adresse_ip">📡 Sélectionner un décodeur disponible :</label>
+        <select name="adresse_ip" id="adresse_ip" required>
+            {% if decodeurs %}
+                {% for ip in decodeurs %}
+                    <option value="{{ ip }}">{{ ip }}</option>
+                {% endfor %}
+            {% else %}
+                <!--  Si aucun décodeur n’est disponible -->
+                <option disabled> Aucun décodeur disponible</option>
+            {% endif %}
+        </select>
+
+        <button type="submit" class="btn btn-primary">Assigner</button>
+    </form>
+
+    <!--  Lien de retour -->
+    <div class="card-footer">
+        <a href="{{ url_for('main.clients') }}" class="btn">⬅ Retour à la liste des clients</a>
+    </div>
+</div>
+{% endblock %}

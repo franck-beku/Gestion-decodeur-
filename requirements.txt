@@ -1,0 +1,2 @@
+Flask==2.3.3         # Framework principal pour créer l'application web
+requests==2.31.0     # Permet de faire des appels HTTP (vers l'API des décodeurs)

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Créer un client{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Créer un nouveau client</h2>
+
+    <!--  Affichage des messages flash (succès ou erreur) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!--  Formulaire de création de client -->
+    <form method="post" id="creer-client-form">
+        <!-- Nom -->
+        <label for="nom">Nom complet</label>
+        <input type="text" name="nom" id="nom" placeholder="Nom" required>
+
+        <!-- Email -->
+        <label for="email">Adresse courriel</label>
+        <input type="email" name="email" id="email" placeholder="client@uqtr.com" required>
+
+        <!-- Mot de passe -->
+        <label for="mot_de_passe">Mot de passe</label>
+        <div class="password-wrapper">
+            <input type="password" name="mot_de_passe" id="mot_de_passe" required>
+            <span class="toggle-password" onclick="togglePassword('mot_de_passe', this)">👁️</span>
+        </div>
+
+        <!-- Confirmation -->
+        <label for="confirm_mot_de_passe">Confirmer le mot de passe</label>
+        <div class="password-wrapper">
+            <input type="password" name="confirm_mot_de_passe" id="confirm_mot_de_passe" required>
+            <span class="toggle-password" onclick="togglePassword('confirm_mot_de_passe', this)">👁️</span>
+        </div>
+
+        <!-- Message d'erreur JS -->
+        <p class="error-message" id="password-error" style="display: none;">❌ Les mots de passe ne correspondent pas.</p>
+
+        <!-- Bouton -->
+        <button type="submit" class="btn">Créer le compte client</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('main.clients') }}">⬅ Retour à la gestion des clients</a>
+</div>
+{% endblock %}

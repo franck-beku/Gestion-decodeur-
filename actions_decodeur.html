@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Actions sur le décodeur{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- ✅ Messages flash (ex. : "Redémarrage en cours...") -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+                {% if category == "info-reset" %}
+                <!-- 🔁 Compteur pour redémarrage (visible uniquement si reset lancé) -->
+                <div id="compteur-reset">⏳ Veuillez patienter : <span id="timer">30</span> sec</div>
+                <script>
+                    let seconds = 30;
+                    const timerSpan = document.getElementById('timer');
+                    const interval = setInterval(() => {
+                        seconds--;
+                        timerSpan.textContent = seconds;
+                        if (seconds <= 0) clearInterval(interval);
+                    }, 1000);
+                </script>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- 🎛️ Bloc d'actions sur le décodeur -->
+    <div class="card">
+        <h2 class="card-title">🛠️ Actions sur le décodeur <code>{{ ip }}</code></h2>
+
+        <!-- ✅ Formulaire visible uniquement pour l’ADMIN -->
+        {% if session['role'] == 'admin' %}
+        <form method="post" action="{{ url_for('main.actions_decodeur', ip=ip) }}">
+            <label for="action">Choisir une action :</label>
+            <select name="action" id="action" class="form-select" required>
+                <option disabled selected>-- Action à exécuter --</option>
+                <option value="info">📄 Consulter l'état</option>
+                <option value="reset">🔄 Redémarrer</option>
+                <option value="reinit">🧼 Réinitialiser</option>
+                <option value="shutdown">⏹️ Éteindre</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Lancer</button>
+        </form>
+        {% else %}
+        <!-- 👁️ Message consultatif pour le client -->
+        <p class="muted">Vous pouvez uniquement consulter l’état du décodeur.</p>
+        <!-- 🔎 Lien direct pour consulter l’état -->
+        <form method="post" action="{{ url_for('main.actions_decodeur', ip=ip) }}">
+            <input type="hidden" name="action" value="info">
+            <button type="submit" class="btn btn-secondary">📄 Consulter l’état</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <!-- 📺 Section gestion des chaînes (admin uniquement) -->
+    {% if session['role'] == 'admin' %}
+    <div class="card">
+        <h3 class="card-title">📺 Gérer les chaînes du décodeur</h3>
+
+        <!-- Liste des chaînes -->
+        <ul class="chaine-list">
+            {% for chaine in chaines %}
+            <li>
+                {{ chaine }}
+                <!-- ❌ Supprimer visible seulement pour admin -->
+                <a href="{{ url_for('main.supprimer_chaine', ip=ip, nom_chaine=chaine) }}"
+                   class="btn-mini"
+                   title="Supprimer cette chaîne">❌</a>
+            </li>
+            {% endfor %}
+
+            {% if chaines|length == 0 %}
+            <p class="muted">Aucune chaîne associée pour le moment.</p>
+            {% endif %}
+        </ul>
+
+        <!-- ➕ Ajout de chaînes (admin uniquement) -->
+        <form method="post" action="{{ url_for('main.ajouter_chaine', ip=ip) }}" class="form-inline">
+            <input type="text" name="nom_chaine" placeholder="Nom de la chaîne" required>
+            <button type="submit" class="btn btn-secondary">➕ Ajouter</button>
+        </form>
+    </div>
+    {% else %}
+    <!-- 👁️ Liste des chaînes affichée uniquement en lecture pour client -->
+    <div class="card">
+        <h3 class="card-title">📺 Chaînes associées</h3>
+        <ul class="chaine-list">
+            {% for chaine in chaines %}
+            <li>{{ chaine }}</li>
+            {% endfor %}
+            {% if chaines|length == 0 %}
+            <p class="muted">Aucune chaîne associée pour le moment.</p>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- 🔙 Bouton retour vers la bonne page selon le rôle -->
+    <div class="card-footer">
+        <a href="{{ url_for('main.mes_decodeurs') if session['role'] == 'client' else url_for('main.tous_decodeurs') }}" class="link">⬅ Retour</a>
+    </div>
+
+</div>
+{% endblock %}

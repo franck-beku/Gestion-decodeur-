@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}INF1007-Decodeur{% endblock %}</title>
+
+    <!-- Lien vers le fichier CSS principal -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <!-- Lien vers le script JS global -->
+    <script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">INF1007-Decodeur</div>
+
+            <ul class="nav-links">
+                {% if session.get('role') == 'admin' %}
+                    <li><a href="{{ url_for('main.dashboard_admin') }}">Tableau admin</a></li>
+                    <li><a href="{{ url_for('main.clients') }}">Clients</a></li>
+                {% elif session.get('role') == 'client' %}
+                    <li><a href="{{ url_for('main.dashboard_client') }}">Tableau client</a></li>
+                    <li><a href="{{ url_for('main.mes_decodeurs') }}">Mes décodeurs</a></li>
+                {% endif %}
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('main.logout') }}">Déconnexion</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('main.login') }}">Connexion</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenu de la page spécifique -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <p>&copy; 2024 INF1007-Decodeur - Tous droits réservés</p>
+    </footer>
+</body>
+</html>

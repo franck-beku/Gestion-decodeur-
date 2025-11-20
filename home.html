@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Accueil - INF1007-Decodeur{% endblock %}
+
+{% block content %}
+<div class="home-hero">
+
+    <!--  Bloc de messages flash : affiché si l'utilisateur vient de se déconnecter -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Section principale d'accueil -->
+    <div class="home-box">
+        <h1 class="home-title">Bienvenue sur INF1007-Decodeur</h1>
+        <p class="home-subtitle">
+            Plateforme intelligente de gestion de décodeurs, chaînes télévisées et diagnostics à distance.
+        </p>
+
+        <!--  Bouton d'accès à l'interface sécurisée -->
+        <a href="{{ url_for('main.login') }}" class="btn btn-primary home-btn">🔐 Accéder à l’espace sécurisé</a>
+    </div>
+</div>
+{% endblock %}

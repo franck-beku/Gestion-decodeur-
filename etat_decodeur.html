@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}État du décodeur{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!--  Titre principal avec l’adresse IP du décodeur -->
+    <div class="card">
+        <h2 class="card-title">📄 État du décodeur <code>{{ decodeur.adresse_ip }}</code></h2>
+
+        <!--  Bloc des informations REST retournées par l’API (action = info) -->
+        <div class="etat-info">
+            <p><strong>🟢 Statut :</strong> {{ decodeur.etat }}</p>
+            <p><strong>🕒 Dernier redémarrage :</strong> {{ decodeur.dernier_redemarrage }}</p>
+            <p><strong>🧼 Dernière réinitialisation :</strong> {{ decodeur.derniere_reinit }}</p>
+        </div>
+    </div>
+
+    <!--  Bloc affichant les chaînes liées à ce décodeur -->
+    <div class="card">
+        <h3 class="card-title">📺 Chaînes assignées</h3>
+
+        <ul class="chaine-list">
+            {% for chaine in chaines %}
+            <li>{{ chaine }}</li>
+            {% endfor %}
+
+            <!--  Message si la liste est vide -->
+            {% if chaines|length == 0 %}
+            <p class="muted">Aucune chaîne associée pour le moment.</p>
+            {% endif %}
+        </ul>
+    </div>
+
+    <!-- Bouton retour vers la page d’actions du décodeur -->
+    <div class="card-footer">
+        <a href="{{ url_for('main.actions_decodeur', ip=decodeur.adresse_ip) }}" class="link">
+            ⬅ Action Disponible
+        </a>
+    </div>
+
+</div>
+{% endblock %}

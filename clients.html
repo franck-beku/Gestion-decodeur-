@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Gestion des clients{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Clients enregistrés</h2>
+
+    <!--  Barre de recherche dynamique -->
+    <input type="text" id="searchClient" placeholder="🔍 Rechercher un client..." class="search-bar">
+
+    <!--  Affichage des messages flash (succès ou erreur) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!--  Tableau des clients -->
+    <table class="table" id="clientsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client in clients %}
+            <tr>
+                <td>{{ client.id }}</td>
+                <td>{{ client.nom }}</td>
+                <td>{{ client.email }}</td>
+                <td>
+                    <!-- Assigner un décodeur -->
+                    <form method="get" action="{{ url_for('main.assigner_decodeur', client_id=client.id) }}" style="display:inline-block">
+                        <button type="submit" class="btn-action">Assigner</button>
+                    </form>
+
+                    <!-- Supprimer un client -->
+                    <form method="post" action="{{ url_for('main.supprimer_client', client_id=client.id) }}" style="display:inline-block" onsubmit="return confirm('Confirmer la suppression du client ?')">
+                        <button type="submit" class="btn-delete">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!--  Bouton de création de client -->
+    <a href="{{ url_for('main.creer_client') }}" class="btn">➕ Créer un nouveau client</a>
+</div>
+{% endblock %}

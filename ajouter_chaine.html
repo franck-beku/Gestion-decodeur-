@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Ajouter une chaîne{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>📺 Ajouter une chaîne à un décodeur</h2>
+
+    <!-- Messages flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Formulaire -->
+    <form method="post" class="ajout-chaine-form">
+        <input type="hidden" name="adresse_ip" value="{{ adresse_ip }}">
+
+        <div class="ligne-ajout">
+            <input type="text" name="nom_chaine" id="nom_chaine" placeholder="Ex. : TVA, RDS, Canal+" required>
+            <button type="submit" class="ajouter-btn">➕ Ajouter</button>
+        </div>
+    </form>
+
+    <!-- Retour -->
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('main.etat_decodeur', ip=adresse_ip) }}">⬅ Retour au décodeur</a>
+    </div>
+</div>
+{% endblock %}
